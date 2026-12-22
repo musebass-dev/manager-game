@@ -1,0 +1,6 @@
+const KEY='manager-game-audit-v1';
+export function saveSnapshot(snapshot){const list=loadSnapshots();list.unshift(Object.freeze(snapshot));localStorage.setItem(KEY,JSON.stringify(list));}
+export function loadSnapshots(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+export function downloadFile(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+export function exportJSON(){downloadFile('manager-game-audit.json',JSON.stringify(loadSnapshots(),null,2),'application/json');}
+export function exportCSV(){const rows=loadSnapshots();const cols=['run_id','timestamp','rule_version','capsule_id','matched_fund','total_score','return_score','resilience_score','discipline_score','allocations','is_mock_data'];const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv=[cols.join(','),...rows.map(r=>[r.run_id,r.timestamp,r.rule_version,r.capsule_id,r.matched_fund,r.score_breakdown?.totalScore,r.score_breakdown?.returnScore,r.score_breakdown?.resilienceScore,r.score_breakdown?.disciplineScore,JSON.stringify(r.allocations),r.is_mock_data].map(esc).join(','))].join('\n');downloadFile('manager-game-audit.csv','\ufeff'+csv,'text/csv;charset=utf-8');}

@@ -22,11 +22,11 @@ const rows = [
 ['C20','事件衝擊與區間震盪','政治事件與政策預期交錯，市場短線波動增加。','政治事件引發市場不確定性','2016/01/01–2016/12/31（Mock）','事件衝擊未必改變長期趨勢，但會考驗持有紀律。','平衡成長',[12,10,5,15,8,3],[-20,-6,-9,-18,-20,0]]
 ];
 export const ASSETS = [
- {id:'A',name:'出口型晶圓龍頭',tag:'高波動・成長趨勢',risk:'high',kind:'equity',color:'#d94e28'},
- {id:'B',name:'大型公用事業',tag:'低波動・防禦配息',risk:'low',kind:'defensive',color:'#1d6fa5'},
- {id:'C',name:'投資級長天期債',tag:'利率敏感・防禦底倉',risk:'mid',kind:'bond',color:'#6395b5'},
- {id:'D',name:'美國大型科技成長',tag:'核心成長・高流動性',risk:'high',kind:'equity',color:'#4778bb'},
- {id:'E',name:'景氣循環原物料',tag:'抗通膨・週期敏感',risk:'high',kind:'cyclical',color:'#c58b3d'},
- {id:'F',name:'現金／貨幣市場',tag:'低風險・流動性緩衝',risk:'low',kind:'cash',color:'#4b9a82'}
+ {id:'A',name:'出口型晶圓龍頭',tag:'成長機會高・價格起伏較大',risk:'high',kind:'equity',color:'#d94e28'},
+ {id:'B',name:'大型公用事業',tag:'公用事業・表現相對穩定',risk:'low',kind:'defensive',color:'#1d6fa5'},
+ {id:'C',name:'投資級長天期債',tag:'長期債券・容易受利率影響',risk:'mid',kind:'bond',color:'#6395b5'},
+ {id:'D',name:'美國大型科技成長',tag:'大型科技公司・成長機會',risk:'high',kind:'equity',color:'#4778bb'},
+ {id:'E',name:'景氣循環原物料',tag:'原物料・受景氣循環影響',risk:'high',kind:'cyclical',color:'#c58b3d'},
+ {id:'F',name:'現金／貨幣市場',tag:'現金・保留運用彈性',risk:'low',kind:'cash',color:'#4b9a82'}
 ];
 export const CAPSULES = rows.map(r=>({id:r[0],category:r[1],clue:r[2],revealTitle:r[3],periodLabel:r[4],lesson:r[5],matchedStyle:r[6],assets:ASSETS.map((a,i)=>({id:a.id,ret:r[7][i],mdd:r[8][i]}))}));
